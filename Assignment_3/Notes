@@ -1,0 +1,16 @@
+compile: gcc file_name -o file
+Run: ./file
+
+fork()       → creates a child
+getpid()     → gets current process ID
+getppid()    → gets parent process ID
+wait()       → parent waits for child / collects exit status
+exit()       → terminates the process
+sleep()      → pauses the process
+
+
+wait(NULL)   → waits untill the child is completed.
+
+fflush(stdout); // Forces the buffer to print immediately
+sleep(5);       // Then it sleeps for 5 seconds
+or just ADD "\n" while printing
