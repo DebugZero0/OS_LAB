@@ -1,18 +1,27 @@
-#include<stdio.h>
-#include<unistd.h>
-#include<stdlib.h>
-#include <sys/wait.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <unistd.h>
+#include <sys/types.h>
 
-int main(){
-	pid_t pid=fork();
+int main() {
+    pid_t pid = fork();
 
-	if(pid == 0){ // child
-		printf("child is running...\n");
-		sleep(3);
+    if (pid < 0) {
+        perror("Fork failed");
+        exit(1);
+    }
+    else if (pid == 0) {
+        // Child process exits immediately
+        printf("Child process (PID: %d) exiting...\n", getpid());
+        exit(0);
+    }
+    else {
+        // Parent sleeps for 30 seconds without calling wait()
+        // During this window, the child is a zombie process
+        printf("Parent process (PID: %d) sleeping...\n", getpid());
+        sleep(3);
+        printf("Parent exiting now.\n");
+    }
 
-	}else{ // parent
-		wait(NULL);
-		printf("Parent is sleeping\n");
-	}
-	return 0;
+    return 0;
 }
